@@ -1,0 +1,29 @@
+{
+  "name": "spoke-too-soon",
+  "description": "One flat tyre. One missing cat. One last ride before dark.",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc && vite build",
+    "test": "node --test tests/*.test.mjs",
+    "preview": "vite preview --host 0.0.0.0",
+    "startup": "python3 scripts/startup-images.py > /dev/null",
+    "voices": "node scripts/import-voices.mjs",
+    "record": "node --env-file-if-exists=.env.local scripts/record-voices.mjs",
+    "artwork": "node scripts/artwork.mjs && npm run startup"
+  },
+  "dependencies": {
+    "@fontsource/outfit": "5.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.5"
+  }
+}
