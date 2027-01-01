@@ -14,7 +14,7 @@ Jamie has promised to join the sunset ride. Explore the apartment, visit the two
 
 - Click or tap the floor to walk. Choose a door to move between locations.
 - Inspect the bike to find out what needs fixing. Use the eye to label everything you can interact with.
-- Tap a character to talk. Speech appears above the speaker. Choose a numbered reply below, or press its number key. Tap the caption to skip the voice. When there’s no choice, use Continue.
+- Tap a character to talk. Speech appears above the speaker. Choose a numbered reply below, or press its number key. Tap the caption to skip the voice. When there’s no choice, the game carries on once the line has been spoken, or use Continue to skip ahead.
 - Follow the arrows along Maple Street to meet the neighbours and explore the alleys. Inspect objects again to hear more from Jamie.
 - Open the bag to use or combine items. Open Tasks and choose an unfinished task for a hint.
 - Use B for the bag, T for tasks and S for Spotlight. Escape closes the current interaction or opens the pause menu.
@@ -23,7 +23,7 @@ Progress is saved to this browser as you play. Start again from the pause menu. 
 
 ## Dialogue recordings
 
-The ten sessions in `scripts/dialogue.json` cover 165 spoken lines across six characters. The times are planned cues. This cue sheet contains the script and expected filenames. It does not contain or download audio.
+The ten sessions in `scripts/dialogue.json` cover 166 spoken lines across six characters. The times are planned cues. This cue sheet contains the script and expected filenames. It does not contain or download audio.
 
 ### Record with ElevenLabs
 

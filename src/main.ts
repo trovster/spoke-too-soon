@@ -8,7 +8,7 @@ import { person, cat, bike } from './models'
 import { clear, leave, path, type Point } from './walk'
 import { interact, rooms, start, names, items, tasks, type Item, type Line, type Room } from './story'
 import { clipName, playVoice, speaking, stop } from './voices'
-import { icon } from './icons'
+import { icon, ridingHome } from './icons'
 import { apartment, environment, lighting } from './lighting'
 import { turnTowards } from './motion'
 
@@ -61,6 +61,14 @@ function save() {
 }
 const clips = import.meta.glob<string>('./audio/*.mp3', { eager: true, import: 'default' })
 const hasVoices = Object.keys(clips).length > 0
+// Without a choice to make, carry on once the line has been heard, or after long enough to read it.
+let heard = false,
+  quiet = 0
+function hush() {
+  stop()
+  heard = false
+  quiet = 0
+}
 function speak(line: Line) {
   if (muted) return
   const url = clips['./audio/' + clipName(line)]
@@ -495,7 +503,7 @@ function positionBubble() {
   bubble.style.top = Math.max(5, top) + 'px'
 }
 function show(line: Line | null) {
-  stop()
+  hush()
   clearTimeout(revealTimer)
   active = line
   revealed = false
@@ -590,6 +598,7 @@ function close() {
   if (modal === 'intro') save() // only explain the game on the first visit
   modal = ''
   overlay.hidden = true
+  overlay.querySelector('.confetti')?.remove()
   dirty = true
   stop()
   if (active) positionBubble()
@@ -599,8 +608,9 @@ function open(type: string) {
   clearHover()
   modal = type
   panel.classList.toggle('clipboard', type === 'tasks')
+  panel.classList.toggle('won', type === 'win')
   overlay.hidden = false
-  stop()
+  hush()
   if (type !== 'win') quietBell()
   const title = (
     {
@@ -717,6 +727,11 @@ function open(type: string) {
     add('Keep playing', close, 'primary')
     add('Restart', restart)
   } else {
+    if (!muted) bell('bike')
+    panel.insertAdjacentHTML('afterbegin', ridingHome)
+    overlay.insertAdjacentHTML('afterbegin', '<div class="confetti" aria-hidden="true">' + '<i></i>'.repeat(60) + '</div>')
+    for (const [i, bit] of overlay.querySelectorAll<HTMLElement>('.confetti i').entries())
+      bit.style.cssText = `left:${(i * 61.8) % 100}%;--drift:${((i * 37) % 30) - 15}vw;--c:${['#ffcf57', '#f15037', '#35c9bc', '#fff0cf', '#d1afff'][i % 5]};animation-delay:${((i * 0.377) % 3.4).toFixed(2)}s;animation-duration:${3.2 + ((i * 7) % 10) / 5}s`
     add(
       'You found Biscuit, paid Gord and fixed your bike. You made the sunset ride with enough time to stop for chips.',
     )
@@ -744,7 +759,7 @@ function restart() {
 $('sound').onclick = () => {
   muted = !muted
   if (muted) quietBell()
-  stop()
+  hush()
   if (!muted && active) speak(active)
   save()
   hud()
@@ -924,6 +939,11 @@ function tick(now: number) {
       // Open for Jamie, not for everyone walking past, and shut once there's room to swing.
       const open = pending?.exit === exit || (leaf.rotation.y > 0.1 && Math.hypot(go[0] - v.x, go[1] - v.z) < 1.5)
       leaf.rotation.y = T.MathUtils.damp(leaf.rotation.y, open ? ajar : 0, 9, dt)
+    }
+    if (active && !active.choices?.length) {
+      heard ||= speaking()
+      quiet = speaking() ? 0 : quiet + dt
+      if (quiet > (heard ? 0.6 : 1.5 + active.text.length * 0.06)) advance()
     }
     if (pet.visible) {
       const d = pet.position.distanceTo(v)

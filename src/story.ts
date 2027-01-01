@@ -200,7 +200,7 @@ export function interact(s: State, id: string, selected?: Item): Line {
     bag !== s.bag ||
     first.choices ||
     first.who !== 'me' ||
-    (id === 'cat' && s.cat !== 'hidden') ||
+    (id === 'cat' && (s.cat !== 'hidden' || bag.includes('chime'))) ||
     (id === 'till' && bag.includes('tape'))
   )
     return first
@@ -394,7 +394,7 @@ function action(s: State, id: string, selected?: Item): Line {
             ? 'Biscuit is back on the payroll.'
             : 'He’s following me. I’d better take him to Nell at the mini-mart.',
         )
-      if (has('chime')) return call()
+      if (has('chime')) return say('His ears are up. I should play him the recording from my bag.')
       return say(
         'Hello, Biscuit. I can see your whiskers. Biscuit won’t budge. Maybe Kit knows what makes him tick.',
       )
@@ -478,7 +478,7 @@ export function tasks(s: State): [boolean, string, string][] {
       s.cat === 'following'
         ? 'Take Biscuit to Nell at the mini-mart.'
         : has('chime')
-          ? 'Play the recording to the cat by the sofa.'
+          ? 'Take the till recording from your bag and use it on the cat by the sofa.'
           : has('tape')
             ? s.asked
               ? 'Take the recorder from your bag and use it on the mini-mart till.'

@@ -205,7 +205,9 @@ test('The sofa and peeking cat have different reactions, even with a recording',
   use(s, 'sofa', 'chime')
   assert.equal(s.cat, 'hidden')
   assert.deepEqual(s.bag, ['chime'])
-  use(s, 'cat')
+  for (let i = 0; i < 5; i++) assert.match(use(s, 'cat').text, /from my bag/)
+  assert.equal(s.cat, 'hidden')
+  use(s, 'cat', 'chime')
   assert.equal(s.cat, 'following')
 })
 test('Both passers-by can talk, the listener ignores Jamie', () => {

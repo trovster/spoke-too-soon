@@ -36,3 +36,28 @@ export function icon(key: string) {
     '</svg>'
   )
 }
+// Jamie riding into the sunset, for the final screen.
+export const ridingHome =
+  '<svg class="riding" aria-hidden="true" viewBox="125 0 150 150" fill="none" stroke-linecap="round" stroke-linejoin="round">' +
+  '<defs><linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#5663bc"/><stop offset=".4" stop-color="#da8aac"/><stop offset=".72" stop-color="#ffa476"/><stop offset="1" stop-color="#ffdc8d"/></linearGradient></defs>' +
+  '<path fill="url(#dusk)" d="M-200 0H600V150H-200Z"/>' +
+  '<g transform="translate(200 84)"><g class="rays" fill="#fff6b3" opacity=".28">' +
+  Array.from({ length: 12 }, (_, i) => `<path d="M0 0-15-240H15Z" transform="rotate(${i * 30})"/>`).join('') +
+  '</g><circle r="54" fill="#fff6b3"/></g>' +
+  '<path fill="#86517b" d="M-200 140V82h28V64h30v30h24V72h34v22h28V60h30v28h26V70h20v22h16V60h26v36h20V78h22v60H0ZM600 140V86h-30V62h-28v32h-26V74h-34v20h-26V58h-32v26h-24V66h-24v28h-18V56h-26v40h-20V80h-22v58h132Z"/>' +
+  '<path fill="#433763" d="M-200 140v-30h40V98h36v16h40v-14h44v8h74V96h22v16h30v28H0ZM600 140v-34h-44V94h-38v18h-42V98h-40v6h-66V92h-26v22h-34v26h90Z"/>' +
+  '<path fill="#34304a" d="M-200 136H600V150H-200Z"/><path stroke="#fff0cf" stroke-width="2.5" stroke-dasharray="20 16" d="M-200 145H600"/>' +
+  '<g class="ride">' +
+  [162, 236]
+    .map(
+      (x) =>
+        `<g transform="translate(${x} 115)"><g class="wheel"><circle r="20" stroke="#25233b" stroke-width="5"/><path stroke="#fff0cf" stroke-width="1.5" d="M-17 0H17M0-17V17M-12-12 12 12M12-12-12 12"/></g></g>`,
+    )
+    .join('') +
+  '<path stroke="#ffb52c" stroke-width="5" d="m162 115 20-32h42l-26 32h-36m20-32 16 32m26-32-4-12m4 12 12 32"/>' +
+  '<path stroke="#25233b" stroke-width="5" d="M172 79h16m32-8h12"/>' +
+  '<path stroke="#263a55" stroke-width="11" d="m184 74 21 12-7 24"/><path stroke="#f0402f" stroke-width="7" d="M197 115h10"/>' +
+  '<rect x="164" y="38" width="17" height="27" rx="6" transform="rotate(18 172 51)" fill="#16665c"/>' +
+  '<path stroke="#f39a1d" stroke-width="18" d="m184 68 9-22"/><path stroke="#ffb13c" stroke-width="7" d="m194 47 13 15 17 6"/>' +
+  '<circle cx="202" cy="25" r="11" fill="#d99a77"/><path fill="#f0402f" d="M189 24a13 13 0 0 1 25-4l9 3-1 3Z"/>' +
+  '</g></svg>'
